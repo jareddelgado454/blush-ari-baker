@@ -1,0 +1,54 @@
+<app-header></app-header>
+
+<section class="min-h-screen bg-gradient-to-b from-pink-50 to-white py-12">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="elegant-font text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-pink-400 to-rose-400 bg-clip-text text-transparent">
+        Nuestro Catálogo
+      </h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Explora nuestra amplia selección de productos artesanales
+      </p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="flex flex-wrap justify-center gap-4 mb-12">
+      @for (category of categories; track category.id) {
+        <button
+          (click)="selectCategory(category.id)"
+          [class.bg-gradient-to-r]="selectedCategory === category.id"
+          [class.from-pink-400]="selectedCategory === category.id"
+          [class.to-rose-400]="selectedCategory === category.id"
+          [class.text-white]="selectedCategory === category.id"
+          [class.bg-white]="selectedCategory !== category.id"
+          [class.text-gray-700]="selectedCategory !== category.id"
+          class="px-6 py-3 rounded-full font-semibold transition-all hover:shadow-lg transform hover:scale-105">
+          {{ category.name }}
+        </button>
+      }
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      @for (product of filteredProducts; track product.name) {
+        <app-product-card
+          [name]="product.name"
+          [description]="product.description"
+          [price]="product.price"
+          [image]="product.image"
+          [category]="product.category">
+        </app-product-card>
+      }
+    </div>
+
+    @if (filteredProducts.length === 0) {
+      <div class="text-center py-20">
+        <p class="text-xl text-gray-600">No hay productos en esta categoría</p>
+      </div>
+    }
+  </div>
+</section>
+
+<app-footer></app-footer>
+

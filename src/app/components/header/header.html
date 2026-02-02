@@ -1,0 +1,82 @@
+<header class="glass-effect premium-shadow sticky top-0 z-50 border-b border-pink-200/30">
+  <nav class="container mx-auto px-6 py-3">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center space-x-3 group">
+        <div class="relative">
+          <img 
+            src="/logo/logo2.png" 
+            alt="Blush Ari Baker Logo" 
+            class="h-16 w-auto object-contain group-hover:scale-110 transition-all duration-300">
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-10">
+        <a routerLink="/" 
+           routerLinkActive="text-rose-300 font-semibold relative" 
+           [routerLinkActiveOptions]="{exact: true}"
+           class="text-gray-700 hover:text-rose-300 transition-all duration-300 font-medium text-sm tracking-wide relative group">
+          Inicio
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-pink-300 to-rose-300 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a routerLink="/catalogo" 
+           routerLinkActive="text-rose-300 font-semibold relative"
+           class="text-gray-700 hover:text-rose-300 transition-all duration-300 font-medium text-sm tracking-wide relative group">
+          Catálogo
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-pink-300 to-rose-300 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a routerLink="/contacto" 
+           routerLinkActive="text-rose-300 font-semibold relative"
+           class="text-gray-700 hover:text-rose-300 transition-all duration-300 font-medium text-sm tracking-wide relative group">
+          Contacto
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-pink-300 to-rose-300 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a routerLink="/contacto" 
+           class="bg-gradient-to-r from-pink-300 via-rose-300 to-pink-400 text-white px-8 py-3 rounded-full premium-shadow hover:shadow-xl transform hover:scale-105 transition-all duration-300 font-semibold text-sm tracking-wide relative overflow-hidden premium-hover">
+          <span class="relative z-10">Pedir Ahora</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button 
+        (click)="toggleMenu()"
+        class="md:hidden p-2 rounded-lg hover:bg-pink-100/50 transition-colors"
+        aria-label="Toggle menu">
+        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path *ngIf="!isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path *ngIf="isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div *ngIf="isMenuOpen" class="md:hidden mt-4 pb-4 space-y-3 fade-in-up">
+      <a routerLink="/" 
+         (click)="toggleMenu()"
+         routerLinkActive="text-rose-300 font-semibold"
+         [routerLinkActiveOptions]="{exact: true}"
+         class="block py-2 text-gray-700 hover:text-rose-300 transition-colors">
+        Inicio
+      </a>
+      <a routerLink="/catalogo" 
+         (click)="toggleMenu()"
+         routerLinkActive="text-rose-300 font-semibold"
+         class="block py-2 text-gray-700 hover:text-rose-300 transition-colors">
+        Catálogo
+      </a>
+      <a routerLink="/contacto" 
+         (click)="toggleMenu()"
+         routerLinkActive="text-rose-300 font-semibold"
+         class="block py-2 text-gray-700 hover:text-rose-300 transition-colors">
+        Contacto
+      </a>
+      <a routerLink="/contacto" 
+         (click)="toggleMenu()"
+         class="block bg-gradient-to-r from-pink-300 to-rose-300 text-white px-6 py-2 rounded-full text-center">
+        Pedir Ahora
+      </a>
+    </div>
+  </nav>
+</header>
+

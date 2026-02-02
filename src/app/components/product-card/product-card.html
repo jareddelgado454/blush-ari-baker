@@ -1,0 +1,51 @@
+<div class="group bg-white rounded-3xl premium-shadow hover:shadow-2xl transition-all duration-500 overflow-hidden transform hover:-translate-y-3 border border-pink-200/30">
+  <div class="relative overflow-hidden h-72">
+    <!-- Image with overlay -->
+    <div class="relative h-full">
+      <img [src]="image" 
+           [alt]="name" 
+           class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+    </div>
+    
+    <!-- Category Badge -->
+    <div class="absolute top-5 right-5">
+      <span class="glass-effect backdrop-blur-md bg-white/90 text-rose-400 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide border border-rose-200/50 premium-shadow">
+        {{ category }}
+      </span>
+    </div>
+    
+    <!-- Hover overlay with button -->
+    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-rose-400/20 to-transparent">
+      <button class="bg-white text-rose-400 px-6 py-3 rounded-full font-semibold transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 premium-shadow hover:scale-110">
+        Ver Detalles
+      </button>
+    </div>
+  </div>
+  
+  <div class="p-7 space-y-4">
+    <div>
+      <h3 class="text-2xl font-bold text-gray-800 mb-2 group-hover:text-rose-400 transition-colors duration-300 leading-tight">
+        {{ name }}
+      </h3>
+      <p class="text-gray-600 text-sm leading-relaxed line-clamp-2 font-light">
+        {{ description }}
+      </p>
+    </div>
+    
+    <div class="flex items-center justify-between pt-2 border-t border-pink-200/50">
+      <div>
+        <span class="text-3xl font-bold text-rose-400">
+          S/{{ price | number:'1.2-2' }}
+        </span>
+        <p class="text-xs text-gray-500 mt-1">Precio especial</p>
+      </div>
+      <button class="w-12 h-12 bg-gradient-to-br from-pink-300 to-rose-300 rounded-full flex items-center justify-center premium-shadow hover:shadow-xl transform hover:scale-110 transition-all duration-300 group-hover:rotate-12">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
